@@ -1,0 +1,47 @@
+/* Layout, colors, and responsive styles for the travel planner. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f5ef; color: #24352e; line-height: 1.5; }
+.container { max-width: 950px; margin: 0 auto; padding: 48px 24px 24px; }
+header { margin-bottom: 28px; }
+.eyebrow { color: #526c5d; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 10px 0; letter-spacing: -1.5px; }
+h2 { font-size: 20px; margin: 0 0 16px; }
+header p:last-child { color: #58645c; margin-bottom: 0; }
+.panel, .overview { padding: 24px; margin-bottom: 18px; border-radius: 14px; }
+.panel { background: white; border: 1px solid #dce1d8; }
+.overview { background: #203f34; color: white; }
+.trip-form, .expense-form { display: grid; gap: 12px; align-items: end; }
+.trip-form { grid-template-columns: 2fr 1fr auto; }
+.expense-form { grid-template-columns: 2fr 1.4fr 1fr auto; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: bold; min-width: 0; }
+input, select, button { font: inherit; border-radius: 7px; min-height: 42px; }
+input, select { border: 1px solid #c9d3cb; background: #fff; color: #24352e; padding: 9px 10px; width: 100%; font-weight: normal; }
+button { border: 1px solid transparent; background: #32634d; color: white; font-weight: bold; padding: 9px 16px; cursor: pointer; }
+button:hover { background: #244b39; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b87826; outline-offset: 3px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.stats div { background: #315347; padding: 16px; border-radius: 9px; min-width: 0; }
+.stats span { display: block; color: #e1eee4; font-size: 13px; }
+.stats strong { display: block; font-size: clamp(18px, 3vw, 29px); margin-top: 5px; overflow-wrap: anywhere; }
+.progress-track { height: 9px; background: #597568; border-radius: 8px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0; background: #d0e8a8; transition: width .2s ease; }
+#progress-fill.over-budget { background: #ffb3a4; }
+#remaining.over-budget { color: #ffb3a4; }
+#budget-status { margin: 10px 0 0; font-size: 14px; }
+#message { color: #32634d; font-size: 14px; margin: 12px 0 0; }
+#message:empty { display: none; }
+.list-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.list-header h2 { margin: 0; }
+.secondary, .delete-button { background: white; border: 1px solid #c9d3cb; color: #395347; font-size: 13px; }
+.secondary:hover, .delete-button:hover { background: #edf2e9; }
+.filter-label { max-width: 220px; }
+#expense-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.expense-item { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #e3e8e1; }
+.expense-details { min-width: 0; overflow-wrap: anywhere; }
+.expense-details strong, .expense-details span { display: block; }
+.expense-details span, #empty-state, footer { color: #58645c; font-size: 13px; }
+.expense-price { font-weight: bold; overflow-wrap: anywhere; }
+footer { text-align: center; padding: 10px; }
+@media (max-width: 720px) { .trip-form, .expense-form { grid-template-columns: 1fr 1fr; } .container { padding: 28px 14px; } .panel, .overview { padding: 18px; } }
+@media (max-width: 430px) { .trip-form, .expense-form { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } .expense-item { gap: 8px; } }

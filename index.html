@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Budget Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">TRIP PLANNING / 01</p>
+      <h1>Travel Budget Planner</h1>
+      <p>Plan your trip, track your expenses, and know what you have left to spend.</p>
+    </header>
+    <section class="panel" aria-labelledby="trip-heading">
+      <h2 id="trip-heading">Your trip</h2>
+      <form id="trip-form" class="trip-form">
+        <label>Destination<input id="destination" type="text" maxlength="80" placeholder="e.g. Puerto Vallarta" required></label>
+        <label>Total budget (USD)<input id="budget" type="number" min="0.01" max="10000000" step="0.01" placeholder="1500.00" required></label>
+        <button type="submit">Set budget</button>
+      </form>
+    </section>
+    <section class="overview" aria-labelledby="trip-title">
+      <h2 id="trip-title">Your budget overview</h2>
+      <div class="stats" aria-live="polite">
+        <div><span>Total budget</span><strong id="total-budget">$0.00</strong></div>
+        <div><span>Total spent</span><strong id="total-spent">$0.00</strong></div>
+        <div><span>Remaining</span><strong id="remaining">$0.00</strong></div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div id="progress-fill"></div></div>
+      <p id="budget-status" aria-live="polite">Set a budget to start planning.</p>
+    </section>
+    <section class="panel" aria-labelledby="expense-heading">
+      <h2 id="expense-heading">Add an expense</h2>
+      <form id="expense-form" class="expense-form">
+        <label>Expense name<input id="expense-name" type="text" maxlength="100" placeholder="e.g. Airport shuttle" required></label>
+        <label>Category<select id="category"><option>Flights</option><option>Accommodation</option><option>Food</option><option>Transport</option><option>Activities</option><option>Other</option></select></label>
+        <label>Amount (USD)<input id="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="25.00" required></label>
+        <button type="submit">Add expense</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="list-header"><h2 id="list-heading">Your expenses</h2><button id="clear-button" class="secondary" type="button">Clear all</button></div>
+      <label class="filter-label">Filter by category<select id="filter"><option value="All">All categories</option><option>Flights</option><option>Accommodation</option><option>Food</option><option>Transport</option><option>Activities</option><option>Other</option></select></label>
+      <ul id="expense-list"></ul>
+      <p id="empty-state">No expenses yet. Add your first expense above.</p>
+    </section>
+    <footer>Travel Budget Planner · CS 111 Project 4 · All amounts in USD</footer>
+  </main>
+</body>
+</html>
